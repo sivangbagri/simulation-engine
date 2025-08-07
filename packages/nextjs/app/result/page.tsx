@@ -71,7 +71,7 @@ const Result: React.FC = () => {
     const [loading, setLoading] = useState(false)
     const [initialLoading, setInitialLoading] = useState(true)
     const [niche, setNiche] = useState("")
-    const [rewardsProcessed, setRewardsProcessed] = useState(false) // Track if rewards have been processed
+    // const [rewardsProcessed, setRewardsProcessed] = useState(false) // Track if rewards have been processed
     const { address: connectedAddress } = useAccount();
 
     const { data: hasPersona } = useScaffoldReadContract({
