@@ -106,37 +106,37 @@ const Result: React.FC = () => {
         functionName: "getAllPersonas"
     })
 
-    const reward = async (personas: Persona[]) => {
-        try {
-            console.log("Processing rewards for personas:", personas);
-            const response = await fetch('/api/reward', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    participants: personas.map(p => ({
-                        address: p.address,
-                        name: p.basic_info.username || 'Unknown',
-                        niche: p.niche
-                    })),
-                    rewardAmount: 10
-                })
-            });
-            const result = await response.json();
-            if (response.ok && result.success) {
-                // console.log("✅ Rewards processed successfully:", result);
+    // const reward = async (personas: Persona[]) => {
+    //     try {
+    //         console.log("Processing rewards for personas:", personas);
+    //         const response = await fetch('/api/reward', {
+    //             method: 'POST',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //             },
+    //             body: JSON.stringify({
+    //                 participants: personas.map(p => ({
+    //                     address: p.address,
+    //                     name: p.basic_info.username || 'Unknown',
+    //                     niche: p.niche
+    //                 })),
+    //                 rewardAmount: 10
+    //             })
+    //         });
+    //         const result = await response.json();
+    //         if (response.ok && result.success) {
+    //             // console.log("✅ Rewards processed successfully:", result);
 
-                setRewardsProcessed(true);
-            } else {
-                console.error("❌ Reward processing failed:", result);
+    //             setRewardsProcessed(true);
+    //         } else {
+    //             console.error("❌ Reward processing failed:", result);
 
-            }
+    //         }
 
-        } catch (error) {
-            console.error("❌ Error rewarding personas:", error);
-        }
-    };
+    //     } catch (error) {
+    //         console.error("❌ Error rewarding personas:", error);
+    //     }
+    // };
 
 
     useEffect(() => {
@@ -226,12 +226,12 @@ const Result: React.FC = () => {
     }, [parsedSurvey, allPersonas, handleSimulate, results]);
 
     // Process rewards after simulation is complete and we have personas
-    useEffect(() => {
-        if (results && allPersonas.length > 0 && !rewardsProcessed) {
-            console.log("Processing rewards for", allPersonas.length, "personas");
-            reward(allPersonas);
-        }
-    }, [results, allPersonas, rewardsProcessed]);
+    // useEffect(() => {
+    //     if (results && allPersonas.length > 0 && !rewardsProcessed) {
+    //         console.log("Processing rewards for", allPersonas.length, "personas");
+    //         reward(allPersonas);
+    //     }
+    // }, [results, allPersonas, rewardsProcessed]);
 
     console.log("results ", results)
     console.log("processed survey data ", processedSurveyData)
